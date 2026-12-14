@@ -255,7 +255,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
       </div>
     </div>
     <div class="topright">
-      <span class="badge local" id="syncBadge">● 本機單機模式</span>
+      <span class="badge online" id="syncBadge">● 雲端即時連線中…</span>
       <button class="btn" id="copyOverlayUrlBtn">📋 複製 vMix 專用網址</button>
       <button class="btn" id="overlayBtn">📺 直播版面</button>
       <button class="btn main" id="fullscreenBtn">⛶ 全螢幕</button>
@@ -335,7 +335,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
 
       <article class="panel">
         <h2>2. 裁判計分控制台</h2>
-        <p class="hint">按勝利方式為獲勝方加分（支援雲端多裝置即時同步）。</p>
+        <p class="hint">按勝利方式為獲勝方加分（已預設連接您的 Firebase 雲端即時同步）。</p>
         <div class="scorebuttons" id="scoreButtons"></div>
         <div class="controls-foot">
           <span class="note" style="margin:0">誤按可復原或手動扣 1 分：</span>
@@ -353,14 +353,14 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
       </article>
     </section>
 
-    <!-- 雲端即時同步設定面板（選填，免寫程式直接貼上 Firebase 設定即可啟用） -->
+    <!-- 雲端即時同步資訊面板 -->
     <section class="panel" id="syncPanel" style="margin-top:14px">
-      <h2>3. 跨裝置雲端即時同步設定（裁判手機控分 $\rightarrow$ vMix 自動跳分）</h2>
-      <p class="hint">若需讓裁判手機與 vMix 電腦跨裝置同步，請貼上您的 Firebase Realtime Database 網址（例如：<code>https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app</code>）。留空則維持本機運作。</p>
+      <h2>3. 跨裝置雲端即時同步設定（已預設連接您的 Firebase）</h2>
+      <p class="hint">系統已自動連線至您的資料庫，直接複製下方「vMix 專用網址」貼進 vMix 即可同步。</p>
       <div class="inputs">
         <div class="field">
           <label for="fbUrlInput">Firebase Realtime Database URL</label>
-          <input id="fbUrlInput" placeholder="https://你的專案名稱-default-rtdb.firebaseio.com">
+          <input id="fbUrlInput" value="https://ixix-1de8c-default-rtdb.firebaseio.com">
         </div>
         <div class="field">
           <label for="roomInput">賽事房間代號（同一場比賽填相同代號）</label>
@@ -369,12 +369,12 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
       </div>
       <div class="controls-foot">
         <div class="smallbuttons">
-          <button class="btn main" id="connectCloudBtn">🔗 連線並啟用即時同步</button>
+          <button class="btn main" id="connectCloudBtn">🔗 重新連線／切換房間</button>
           <button class="btn" id="disconnectCloudBtn">斷開雲端（改回本機）</button>
         </div>
-        <span class="note" style="margin:0" id="cloudHint">提示：連線後，下方會自動產生「vMix 專用純透明網址」與「觀眾唯讀網址」。</span>
+        <span class="note" style="margin:0" id="cloudHint">狀態：已自動啟用跨裝置即時同步。</span>
       </div>
-      <div id="shareLinksBox" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff18">
+      <div id="shareLinksBox" style="margin-top:12px;padding-top:10px;border-top:1px solid #ffffff18">
         <div class="inputs">
           <div class="field">
             <label>📺 vMix Web Browser 專用網址（自動隱藏控制台＋純透明背景）</label>
@@ -390,7 +390,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
   </main>
 
   <footer class="foot" style="text-align:center;padding:14px 4px;color:#82909e;font-size:11px">
-    vMix 設定提示：Add Input $\rightarrow$ Web Browser $\rightarrow$ 貼上帶有 <code>?overlay=1</code> 的網址，並於下方點選 Overlay <code>1</code> 即可疊加至攝影機畫面。
+    vMix 設定提示：Add Input → Web Browser → 貼上帶有 <code>?overlay=1</code> 的網址，並於下方點選 Overlay <code>1</code> 即可疊加至攝影機畫面。
   </footer>
 </div>
 
@@ -399,8 +399,10 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
 <script>
 (function(){
   'use strict';
-  var LOCAL_KEY = 'bbx_vmix_scoreboard_v1';
-  var CFG_KEY = 'bbx_vmix_cloud_cfg_v1';
+  var LOCAL_KEY = 'bbx_vmix_scoreboard_v2';
+  var CFG_KEY = 'bbx_vmix_cloud_cfg_v2';
+  var DEFAULT_DB_URL = 'https://ixix-1de8c-default-rtdb.firebaseio.com';
+  var DEFAULT_ROOM = 'queen_hill_2026';
 
   var defaults = {
     phase: '決賽',
@@ -414,7 +416,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
   };
 
   var state = JSON.parse(JSON.stringify(defaults));
-  var cloudCfg = { dbUrl: '', room: 'queen_hill_2026' };
+  var cloudCfg = { dbUrl: DEFAULT_DB_URL, room: DEFAULT_ROOM };
   var sseSource = null;
   var isRemoteUpdating = false;
   var toastTimer = null;
@@ -536,7 +538,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
         body: JSON.stringify(state)
       }).catch(function(err){
         console.error(err);
-        showToast('雲端同步失敗，請檢查 Firebase 網址與讀寫權限。');
+        showToast('雲端同步失敗，請檢查 Firebase 讀寫規則。');
       });
     }
   }
@@ -545,7 +547,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     return (url || '').trim().replace(/\/+$/, '');
   }
 
-  /* Firebase REST Server-Sent Events (SSE) 即時監聽，免外部 SDK */
+  /* Firebase REST Server-Sent Events (SSE) 即時監聽 */
   function startCloudSync(dbUrl, room){
     if(sseSource){ sseSource.close(); sseSource = null; }
     var cleanUrl = cleanDbUrl(dbUrl);
@@ -557,7 +559,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     }
 
     cloudCfg.dbUrl = cleanUrl;
-    cloudCfg.room = (room || 'queen_hill_2026').trim();
+    cloudCfg.room = (room || DEFAULT_ROOM).trim();
     try { localStorage.setItem(CFG_KEY, JSON.stringify(cloudCfg)); } catch(e){}
 
     var streamUrl = cleanUrl + '/rooms/' + encodeURIComponent(cloudCfg.room) + '.json';
@@ -576,10 +578,11 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
           isRemoteUpdating = false;
         }
         el('syncBadge').textContent = '● 雲端即時同步中 (' + cloudCfg.room + ')';
+        el('syncBadge').className = 'badge online';
       } catch(err){ console.error(err); }
     });
 
-    sseSource.addEventListener('patch', function(e){
+    sseSource.addEventListener('patch', function(){
       fetch(streamUrl).then(function(r){ return r.json(); }).then(function(data){
         if(data){
           isRemoteUpdating = true;
@@ -736,17 +739,17 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
 
   el('connectCloudBtn').addEventListener('click', function(){
     var url = el('fbUrlInput').value;
-    var room = el('roomInput').value || 'queen_hill_2026';
+    var room = el('roomInput').value || DEFAULT_ROOM;
     if(!url.trim()){ showToast('請先貼上 Firebase Realtime Database URL。'); return; }
     startCloudSync(url, room);
     persist();
-    showToast('已啟用雲端即時同步！');
+    showToast('已重新連線並同步至雲端！');
   });
 
   el('disconnectCloudBtn').addEventListener('click', function(){
     if(sseSource){ sseSource.close(); sseSource = null; }
     cloudCfg.dbUrl = '';
-    try { localStorage.removeItem(CFG_KEY); } catch(e){}
+    try { localStorage.setItem(CFG_KEY, JSON.stringify({ dbUrl: '', room: cloudCfg.room })); } catch(e){}
     el('fbUrlInput').value = '';
     el('syncBadge').textContent = '● 本機單機模式';
     el('syncBadge').className = 'badge local';
@@ -791,14 +794,17 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     }
   });
 
-  /* 初始化讀取網址參數與本機儲存 */
+  /* 初始化讀取網址參數與預設 Firebase 設定 */
   function init(){
     buildButtons();
     try {
       var saved = localStorage.getItem(LOCAL_KEY);
       if(saved) state = validState(JSON.parse(saved));
       var savedCfg = localStorage.getItem(CFG_KEY);
-      if(savedCfg) cloudCfg = JSON.parse(savedCfg);
+      if(savedCfg){
+        var parsedCfg = JSON.parse(savedCfg);
+        if(parsedCfg && typeof parsedCfg.dbUrl === 'string') cloudCfg = parsedCfg;
+      }
     } catch(e){}
 
     var params = new URLSearchParams(window.location.search);
@@ -807,13 +813,11 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     var qOverlay = params.get('overlay');
     var qView = params.get('view');
 
-    if(qDb){
-      cloudCfg.dbUrl = qDb;
-      if(qRoom) cloudCfg.room = qRoom;
-    }
+    if(qDb) cloudCfg.dbUrl = qDb;
+    if(qRoom) cloudCfg.room = qRoom;
 
     el('fbUrlInput').value = cloudCfg.dbUrl || '';
-    el('roomInput').value = cloudCfg.room || 'queen_hill_2026';
+    el('roomInput').value = cloudCfg.room || DEFAULT_ROOM;
 
     syncFields();
     render();
@@ -822,10 +826,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
       startCloudSync(cloudCfg.dbUrl, cloudCfg.room);
     }
 
-    /* 若網址帶有 ?overlay=1（vMix 專用）或 ?view=1（觀眾唯讀），自動進入純淨版面 */
-    if(qOverlay === '1'){
-      setOverlayMode(true, true);
-    } else if(qView === '1'){
+    if(qOverlay === '1' || qView === '1'){
       setOverlayMode(true, true);
     }
   }
