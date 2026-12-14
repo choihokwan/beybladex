@@ -166,6 +166,10 @@ body{padding:16px}
   border-color:var(--lime);box-shadow:0 0 0 3px #c5ff621b;
 }
 .full{grid-column:1/-1}
+.uploadBox{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  padding:10px;border:1px dashed #ffffff35;border-radius:9px;background:#0e1622;
+}
 .scorebuttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .award{
   cursor:pointer;text-align:left;border:1px solid #ffffff22;border-radius:9px;
@@ -310,26 +314,29 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     <section class="below" id="controls">
       <article class="panel">
         <h2>1. 選手及賽事設定</h2>
-        <p class="hint">修改後自動同步至 vMix 直播畫面與所有觀眾手機。</p>
+        <p class="hint">修改資料或上傳相片後，會自動壓縮並同步至 vMix 直播畫面。</p>
         <div class="inputs">
           <div class="field"><label for="leftNameInput">🔴 左方姓名</label><input id="leftNameInput" maxlength="24" placeholder="例如：陳小明"></div>
           <div class="field"><label for="leftClassInput">🔴 左方班別</label><input id="leftClassInput" maxlength="16" placeholder="例如：4A"></div>
           <div class="field"><label for="rightNameInput">🔵 右方姓名</label><input id="rightNameInput" maxlength="24" placeholder="例如：李小華"></div>
           <div class="field"><label for="rightClassInput">🔵 右方班別</label><input id="rightClassInput" maxlength="16" placeholder="例如：4B"></div>
-          <div class="field"><label for="leftAvatarUrl">🔴 左方頭像圖片網址（選填）</label><input id="leftAvatarUrl" placeholder="貼上公開圖片網址 https://..."></div>
-          <div class="field"><label for="rightAvatarUrl">🔵 右方頭像圖片網址（選填）</label><input id="rightAvatarUrl" placeholder="貼上公開圖片網址 https://..."></div>
+
+          <!-- 雲端同步相片上傳區 -->
+          <div class="field full">
+            <label>📸 上傳選手頭像（自動裁切壓縮並雲端同步至 vMix）</label>
+            <div class="uploadBox">
+              <select id="avatarSide" style="width:125px">
+                <option value="left">🔴 左方選手</option>
+                <option value="right">🔵 右方選手</option>
+              </select>
+              <input id="file-picker" type="file" accept="image/*" style="flex:1;padding:6px;font-size:12px">
+              <button type="button" class="btn" id="clearAvatarBtn">清除頭像</button>
+            </div>
+          </div>
+
           <div class="field"><label for="phaseInput">賽段名稱</label><input id="phaseInput" maxlength="24" placeholder="決賽"></div>
           <div class="field"><label for="roundInput">場次</label><input id="roundInput" type="number" min="1" max="999" value="1"></div>
           <div class="field full"><label for="targetInput">勝出目標（分）</label><input id="targetInput" type="number" min="1" max="10" value="4"></div>
-        </div>
-        <div class="controls-foot">
-          <div class="field" style="flex:1">
-            <label>本地測試上傳頭像（僅限本機顯示）</label>
-            <div style="display:flex;gap:6px">
-              <select id="avatarSide" style="width:110px"><option value="left">左方</option><option value="right">右方</option></select>
-              <input id="file-picker" type="file" accept="image/*" style="padding:6px;font-size:11px">
-            </div>
-          </div>
         </div>
       </article>
 
@@ -372,7 +379,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
           <button class="btn main" id="connectCloudBtn">🔗 重新連線／切換房間</button>
           <button class="btn" id="disconnectCloudBtn">斷開雲端（改回本機）</button>
         </div>
-        <span class="note" style="margin:0" id="cloudHint">狀態：已自動啟用跨裝置即時同步。</span>
+        <span class="note" style="margin:0" id="cloudHint">狀態：已自動啟用跨裝置即時同步（含頭像相片）。</span>
       </div>
       <div id="shareLinksBox" style="margin-top:12px;padding-top:10px;border-top:1px solid #ffffff18">
         <div class="inputs">
@@ -399,8 +406,8 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
 <script>
 (function(){
   'use strict';
-  var LOCAL_KEY = 'bbx_vmix_scoreboard_v2';
-  var CFG_KEY = 'bbx_vmix_cloud_cfg_v2';
+  var LOCAL_KEY = 'bbx_vmix_scoreboard_v3';
+  var CFG_KEY = 'bbx_vmix_cloud_cfg_v3';
   var DEFAULT_DB_URL = 'https://ixix-1de8c-default-rtdb.firebaseio.com';
   var DEFAULT_ROOM = 'queen_hill_2026';
 
@@ -409,8 +416,8 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     round: 1,
     target: 4,
     players: {
-      left: { name: '選手一', className: '班別待填', avatarUrl: '', score: 0 },
-      right: { name: '選手二', className: '班別待填', avatarUrl: '', score: 0 }
+      left: { name: '選手一', className: '班別待填', avatarData: '', score: 0 },
+      right: { name: '選手二', className: '班別待填', avatarData: '', score: 0 }
     },
     history: []
   };
@@ -435,7 +442,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     box.textContent = text;
     box.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ box.classList.remove('show'); }, 2400);
+    toastTimer = setTimeout(function(){ box.classList.remove('show'); }, 2600);
   }
 
   window.copyText = function(inputId){
@@ -461,13 +468,13 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
         left: {
           name: p.left && typeof p.left.name === 'string' ? p.left.name : defaults.players.left.name,
           className: p.left && typeof p.left.className === 'string' ? p.left.className : defaults.players.left.className,
-          avatarUrl: p.left && typeof p.left.avatarUrl === 'string' ? p.left.avatarUrl : '',
+          avatarData: p.left && typeof p.left.avatarData === 'string' ? p.left.avatarData : '',
           score: Math.max(0, Number(p.left && p.left.score) || 0)
         },
         right: {
           name: p.right && typeof p.right.name === 'string' ? p.right.name : defaults.players.right.name,
           className: p.right && typeof p.right.className === 'string' ? p.right.className : defaults.players.right.className,
-          avatarUrl: p.right && typeof p.right.avatarUrl === 'string' ? p.right.avatarUrl : '',
+          avatarData: p.right && typeof p.right.avatarData === 'string' ? p.right.avatarData : '',
           score: Math.max(0, Number(p.right && p.right.score) || 0)
         }
       },
@@ -498,11 +505,12 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     el(side + 'Card').classList.toggle('iswinner', p.score >= state.target);
 
     var img = el(side + 'Image');
-    if(p.avatarUrl && p.avatarUrl.trim() !== ''){
-      if(img.src !== p.avatarUrl) img.src = p.avatarUrl;
+    if(p.avatarData && p.avatarData.trim() !== ''){
+      if(img.src !== p.avatarData) img.src = p.avatarData;
       img.style.display = 'block';
       el(side + 'Initial').style.display = 'none';
-    } else if(!img.dataset.localFile){
+    } else {
+      img.removeAttribute('src');
       img.style.display = 'none';
       el(side + 'Initial').style.display = 'block';
     }
@@ -518,16 +526,14 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
   function syncFields(){
     el('leftNameInput').value = state.players.left.name === '選手一' ? '' : state.players.left.name;
     el('leftClassInput').value = state.players.left.className === '班別待填' ? '' : state.players.left.className;
-    el('leftAvatarUrl').value = state.players.left.avatarUrl || '';
     el('rightNameInput').value = state.players.right.name === '選手二' ? '' : state.players.right.name;
     el('rightClassInput').value = state.players.right.className === '班別待填' ? '' : state.players.right.className;
-    el('rightAvatarUrl').value = state.players.right.avatarUrl || '';
     el('phaseInput').value = state.phase;
     el('roundInput').value = state.round;
     el('targetInput').value = state.target;
   }
 
-  /* 儲存並同步至雲端 */
+  /* 儲存並同步至雲端（包含壓縮後的相片資料） */
   function persist(){
     try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch(e){}
     if(cloudCfg.dbUrl && !isRemoteUpdating){
@@ -545,6 +551,34 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
 
   function cleanDbUrl(url){
     return (url || '').trim().replace(/\/+$/, '');
+  }
+
+  /* 將上傳相片自動居中裁切為正方形並壓縮成 240x240 JPEG Base64（約 15~25KB，秒傳秒同步） */
+  function compressAvatarImage(file, callback){
+    var reader = new FileReader();
+    reader.onload = function(event){
+      var img = new Image();
+      img.onload = function(){
+        var size = 240;
+        var canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        var ctx = canvas.getContext('2d');
+
+        var minSide = Math.min(img.width, img.height);
+        var sx = (img.width - minSide) / 2;
+        var sy = (img.height - minSide) / 2;
+
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        callback(dataUrl);
+      };
+      img.onerror = function(){
+        showToast('圖片讀取失敗，請換一張相片。');
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
   }
 
   /* Firebase REST Server-Sent Events (SSE) 即時監聽 */
@@ -639,7 +673,7 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     showToast('已復原上一個計分。');
   }
 
-  /* 雙擊安全確認（避免 OBS/vMix 內嵌瀏覽器阻擋原生 confirm 彈窗） */
+  /* 雙擊安全確認 */
   var confirmTimers = {};
   function handleConfirmAction(btnId, defaultLabel, confirmLabel, actionFn){
     var btn = el(btnId);
@@ -683,10 +717,8 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
 
   bindInput('leftNameInput', function(v){ state.players.left.name = v || '選手一'; });
   bindInput('leftClassInput', function(v){ state.players.left.className = v || '班別待填'; });
-  bindInput('leftAvatarUrl', function(v){ state.players.left.avatarUrl = v.trim(); });
   bindInput('rightNameInput', function(v){ state.players.right.name = v || '選手二'; });
   bindInput('rightClassInput', function(v){ state.players.right.className = v || '班別待填'; });
-  bindInput('rightAvatarUrl', function(v){ state.players.right.avatarUrl = v.trim(); });
   bindInput('phaseInput', function(v){ state.phase = v || '比賽'; });
 
   el('roundInput').addEventListener('input', function(e){
@@ -723,18 +755,32 @@ body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
     });
   });
 
+  /* 相片選擇後自動裁切壓縮並同步至 Firebase 與 vMix */
   el('file-picker').addEventListener('change', function(e){
     var file = e.target.files && e.target.files[0];
     if(!file) return;
+    if(!file.type.startsWith('image/')){
+      showToast('請選擇圖片檔案（JPG / PNG）。');
+      e.target.value = '';
+      return;
+    }
     var side = el('avatarSide').value;
-    var img = el(side + 'Image');
-    var url = URL.createObjectURL(file);
-    img.src = url;
-    img.dataset.localFile = '1';
-    img.style.display = 'block';
-    el(side + 'Initial').style.display = 'none';
+    showToast('正在壓縮並同步相片至雲端…');
+    compressAvatarImage(file, function(compressedDataUrl){
+      state.players[side].avatarData = compressedDataUrl;
+      render();
+      persist();
+      showToast((side === 'left' ? '左方' : '右方') + '選手頭像已同步至 vMix！');
+    });
     e.target.value = '';
-    showToast('已載入本機頭像（若需跨裝置顯示請填寫圖片網址）。');
+  });
+
+  el('clearAvatarBtn').addEventListener('click', function(){
+    var side = el('avatarSide').value;
+    state.players[side].avatarData = '';
+    render();
+    persist();
+    showToast('已清除' + (side === 'left' ? '左方' : '右方') + '選手頭像。');
   });
 
   el('connectCloudBtn').addEventListener('click', function(){
