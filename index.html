@@ -1,34 +1,884 @@
 <!doctype html>
 <html lang="zh-Hant-HK">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>救世軍皇后山爆旋陀螺大賽</title><script src="https://cdn.tailwindcss.com"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>救世軍皇后山爆旋陀螺大賽 · vMix 直播即時計分</title>
 <style>
-:root{--pink:#ff3f89;--blue:#36baff;--lime:#c5ff62;--ink:#0b1018;--panel:rgba(9,14,22,.93);--line:rgba(255,255,255,.17)}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:transparent;color:#f8fafc;font-family:Inter,"Noto Sans TC",system-ui,sans-serif}body{padding:16px}.wrap{max-width:1500px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border:2px solid var(--lime);border-radius:6px;background:linear-gradient(90deg,rgba(197,255,98,.14),rgba(9,14,22,.95) 30%,rgba(9,14,22,.95) 70%,rgba(54,186,255,.14));backdrop-filter:blur(8px);box-shadow:0 0 18px #c5ff6230}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--lime);color:#101608;font-size:23px;font-weight:1000}.kicker{color:var(--lime);font-size:10px;font-weight:900;letter-spacing:.18em}.title{font-size:clamp(17px,2.3vw,24px);font-weight:1000;margin-top:2px}.topright{display:flex;align-items:center;gap:8px}.btn{border:1px solid #ffffff27;border-radius:9px;background:#17212e;color:#fff;padding:9px 12px;font-size:11px;font-weight:850;cursor:pointer}.btn:hover{background:#263548;border-color:#ffffff65}.btn.main{background:var(--lime);color:#11180a;border-color:var(--lime)}.saveState{color:#b8c4d1;font-size:10px;min-width:52px;text-align:right}.matchline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 4px;color:#c5cfdb;font-size:11px}.live{display:flex;align-items:center;gap:7px;color:#ff82ac;font-weight:950;letter-spacing:.13em;font-size:10px}.dot{width:8px;height:8px;background:#ff407a;border-radius:50%;box-shadow:0 0 10px #ff407a;animation:blink 1.3s infinite}@keyframes blink{50%{opacity:.35}}
-.stage{display:grid;grid-template-columns:minmax(230px,1fr) minmax(180px,.78fr) minmax(230px,1fr);gap:14px;min-height:clamp(370px,58vh,620px)}.player{display:flex;flex-direction:column;overflow:hidden;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 12px 36px #0005}.player.left{border:2px solid var(--pink);border-top:6px solid var(--pink);background:linear-gradient(180deg,rgba(255,63,137,.2),rgba(9,14,22,.93) 45%)}.player.right{border:2px solid var(--blue);border-top:6px solid var(--blue);background:linear-gradient(180deg,rgba(54,186,255,.2),rgba(9,14,22,.93) 45%)}.playerbar{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:950;letter-spacing:.12em}.left .playerbar{color:#ff8bb5}.right .playerbar{color:#81d9ff}.profile{display:flex;align-items:center;gap:13px;margin:22px 0 12px}.avatar{width:74px;height:74px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;border:2px solid currentColor;background:linear-gradient(135deg,#293443,#10151d);color:var(--pink);font-size:22px;font-weight:950;box-shadow:0 0 20px #ffffff14}.right .avatar{color:var(--blue)}.avatar img{display:none;width:100%;height:100%;object-fit:cover}.identity{min-width:0}.name{font-size:clamp(18px,2vw,25px);font-weight:1000;line-height:1.15;overflow-wrap:anywhere}.class{margin-top:6px;color:#b3bfcd;font-size:12px}.scoreline{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:14px 0 12px}.score{font-size:clamp(82px,9vw,128px);line-height:.88;font-weight:1000;letter-spacing:-.08em;font-variant-numeric:tabular-nums}.left .score{color:var(--pink);text-shadow:0 0 26px #ff3f8966}.right .score{color:var(--blue);text-shadow:0 0 26px #36baff66}.scorelabel{padding-bottom:6px;text-align:right;color:#9eabb9;font-size:9px;font-weight:900;letter-spacing:.16em}.meter{height:8px;border-radius:99px;background:#ffffff17;overflow:hidden}.meterfill{height:100%;width:0;border-radius:99px;transition:width .25s}.left .meterfill{background:var(--pink)}.right .meterfill{background:var(--blue)}.target{display:flex;justify-content:space-between;margin-top:6px;color:#a9b5c3;font-size:10px}.winner{display:none;border-radius:99px;background:var(--lime);padding:4px 8px;color:#111;font-size:9px;font-weight:1000}.player.iswinner .winner{display:inline-block}.spacer{background:transparent;min-width:0}.below{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px}.panel{padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--panel);backdrop-filter:blur(8px)}.panel h2{margin:0 0 4px;font-size:13px;font-weight:950}.hint{margin:0 0 12px;color:#98a5b4;font-size:10px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{color:#b7c2cf;font-size:10px;font-weight:800}.field input,.field select{width:100%;min-width:0;border:1px solid #ffffff25;border-radius:8px;background:#0b111a;color:#fff;padding:9px 10px;font-size:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--lime);box-shadow:0 0 0 3px #c5ff621b}.full{grid-column:1/-1}.avatarline{display:grid;grid-template-columns:1fr 1.15fr;gap:9px;margin-top:9px}.avatarline input[type=file]{padding:6px;font-size:10px}.scorebuttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.award{cursor:pointer;text-align:left;border:1px solid #ffffff20;border-radius:9px;background:#131d29;color:#f8fafc;padding:10px}.award:hover{background:#1d2c39;border-color:#c5ff6277}.award.l{border-left:3px solid var(--pink)}.award.r{border-left:3px solid var(--blue)}.award strong{display:block;font-size:11px}.award small{display:block;margin-top:4px;color:#aab7c5;font-size:9px}.controls-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #ffffff18}.smallbuttons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.note{margin:10px 0 0;color:#95a2b0;font-size:9px;line-height:1.55}.note a{color:#c5ff62;text-underline-offset:2px}.foot{text-align:center;padding:12px 4px 3px;color:#82909e;font-size:9px}.overlay .top,.overlay #controls,.overlay .foot{display:none}.overlay .matchline{padding-top:2px}.overlay .stage{min-height:calc(100vh - 80px)}.overlay .spacer{background:transparent}.toast{position:fixed;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;padding:10px 14px;border:1px solid #ffffff30;border-radius:9px;background:#172230;font-size:11px;transition:.2s}.toast.show{opacity:1}
-@media(max-width:760px){body{padding:9px}.stage{grid-template-columns:minmax(170px,1fr) minmax(80px,.5fr) minmax(170px,1fr);gap:8px}.player{padding:13px}.avatar{width:58px;height:58px}.score{font-size:80px}.below{grid-template-columns:1fr}.overlay .stage{min-height:calc(100vh - 65px)}}@media(max-width:520px){body{padding:6px}.top{padding:9px}.logo{width:34px;height:34px;font-size:19px}.kicker{font-size:8px}.title{font-size:15px}.topright{gap:5px}.btn{padding:8px;font-size:10px}.saveState{display:none}.stage{grid-template-columns:1fr 1fr;grid-template-rows:110px auto;min-height:0;gap:7px}.spacer{grid-column:1/-1;grid-row:1}.player{min-height:275px;padding:10px}.player.left{grid-column:1;grid-row:2}.player.right{grid-column:2;grid-row:2}.profile{gap:7px;margin:17px 0 10px}.avatar{width:47px;height:47px;font-size:15px}.name{font-size:16px}.class{font-size:10px}.score{font-size:64px}.scorelabel{font-size:8px}.inputs{grid-template-columns:1fr}.full{grid-column:auto}.avatarline{grid-template-columns:1fr}.overlay .stage{grid-template-rows:20vh auto;min-height:0}.overlay .player{min-height:260px}}
-/* 參考賽事直播圖像：中央透明、兩側計分欄 */
-.stage{position:relative;display:grid;grid-template-columns:clamp(90px,9vw,150px) minmax(0,1fr) clamp(90px,9vw,150px);gap:0;padding-top:70px;min-height:clamp(490px,70vh,800px);border-left:5px solid var(--pink);border-right:5px solid var(--blue)}
-.beybanner{position:absolute;top:0;width:42%;height:62px;display:flex;align-items:center;gap:12px;padding:0 18px;border:3px solid #42e51d;background:repeating-linear-gradient(0deg,#080d0a,#080d0a 3px,#121e15 4px,#080d0a 5px);color:#efffec;font-weight:1000;font-size:clamp(13px,2vw,25px);text-shadow:0 0 9px #44ef27;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.beybanner:before{content:'✕';font-size:36px;color:#49db28;opacity:.65}.beybanner.left-banner{left:0}.beybanner.right-banner{right:0;justify-content:flex-end;text-align:right}.beybanner.right-banner:before{order:2}.beybanner span{overflow:hidden;text-overflow:ellipsis}
-.player,.player.left,.player.right{position:relative;overflow:visible;padding:0;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;background:#050606;display:flex;flex-direction:column;align-items:stretch}.playerbar{position:absolute;top:3px;z-index:2;width:100%;justify-content:center;font-size:10px}.playerbar>span:first-child{display:none}.winner{position:absolute;top:4px;white-space:nowrap;z-index:3}.pointslots{display:grid;grid-template-rows:repeat(4,minmax(55px,1fr));flex:1;min-height:0}.pointslot{display:grid;place-items:center;border:2px solid currentColor;background:#070809;color:inherit}.left .pointslot{color:var(--pink)}.right .pointslot{color:var(--blue)}.pointslot:before{content:'';width:clamp(38px,5vw,78px);aspect-ratio:1;border:4px double currentColor;border-radius:50%;opacity:.14}.pointslot.active:before{opacity:1;box-shadow:inset 0 0 0 5px #050606,inset 0 0 0 8px currentColor,0 0 12px currentColor}
-.profile{position:absolute;z-index:1;bottom:0;left:100%;width:clamp(170px,22vw,330px);margin:0;gap:10px;padding:9px;background:linear-gradient(100deg,rgba(10,14,16,.96),rgba(10,14,16,.88));border:2px solid var(--pink);clip-path:polygon(0 0,94% 0,100% 100%,0 100%)}.right .profile{left:auto;right:100%;flex-direction:row-reverse;text-align:right;border-color:var(--blue);clip-path:polygon(6% 0,100% 0,100% 100%,0 100%)}.avatar{border-radius:2px;border-color:#55e22d;width:clamp(48px,6vw,84px);height:clamp(48px,6vw,84px)}.name{font-size:clamp(15px,1.8vw,24px)}.scoreline{flex:none;margin:0;min-height:clamp(120px,17vw,230px);display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050606}.score{font-size:clamp(70px,12vw,175px);letter-spacing:-.06em}.scorelabel{padding:4px 0 0;text-align:center;font-size:10px}.meter,.target{display:none}.spacer{background:transparent}.overlay .stage{min-height:calc(100vh - 42px)}
-@media(max-width:760px){.stage{grid-template-columns:70px minmax(0,1fr) 70px;gap:0;padding-top:55px;min-height:480px}.beybanner{height:50px;padding:0 7px;font-size:14px}.beybanner:before{font-size:24px}.profile{width:clamp(125px,29vw,210px);padding:5px}.score{font-size:68px}.pointslot:before{width:40px}.overlay .stage{min-height:calc(100vh - 50px)}}
-@media(max-width:520px){.stage{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;grid-template-rows:auto;gap:0;padding-top:46px;min-height:390px}.player.left{grid-column:1;grid-row:1}.spacer{grid-column:2;grid-row:1}.player.right{grid-column:3;grid-row:1}.player{min-height:0}.beybanner{height:42px;width:46%;font-size:11px}.beybanner:before{font-size:18px}.pointslot:before{width:30px;border-width:3px}.profile{width:clamp(95px,30vw,140px);gap:4px}.avatar{width:35px;height:35px;font-size:12px}.name{font-size:12px}.class{font-size:9px;margin-top:2px}.scoreline{min-height:95px}.score{font-size:50px}.scorelabel{font-size:8px}.overlay .stage{grid-template-rows:auto;min-height:calc(100vh - 50px)}}
-/* 放大選手頭像，並保留中央直播區 */
-.stage{padding-top:0}
-.profile{width:clamp(265px,31vw,460px);padding:12px;gap:14px}
-.avatar{width:clamp(96px,12vw,168px);height:clamp(96px,12vw,168px);font-size:clamp(24px,2.8vw,40px)}
-.name{font-size:clamp(21px,2.4vw,36px)}
-.class{font-size:clamp(16px,1.6vw,24px);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
-@media(max-width:760px){.stage{padding-top:0}.profile{width:min(32vw,245px);padding:7px;gap:7px}.avatar{width:min(44%,100px);height:auto;aspect-ratio:1;font-size:20px}.name{font-size:clamp(16px,2.8vw,21px)}.class{font-size:clamp(13px,2vw,16px)}}
-@media(max-width:520px){.stage{padding-top:0}.profile{width:calc((100vw - 120px)/2);padding:5px;gap:5px}.avatar{width:min(44%,85px);height:auto;aspect-ratio:1;font-size:16px}.name{font-size:clamp(14px,4vw,19px)}.class{font-size:clamp(12px,3.4vw,16px);margin-top:3px}}
-</style></head><body><div class="wrap" id="wrap">
-<header class="top"><div class="brand"><img class="logo" src="user_3C9p36hwe2FHYobyaofg14A1SoF/625314fe-ef7d-4a06-95ad-b3d9dbab09d9.png" alt="救世軍標誌" style="display:block;width:clamp(52px,6vw,76px);height:clamp(52px,6vw,76px);object-fit:contain;background:transparent;border-radius:0;padding:0;flex:none"><div><div class="kicker">校內賽 · 直播計分</div><div class="title">救世軍皇后山爆旋陀螺大賽</div></div></div><div class="topright"><span class="saveState" id="saveState">準備就緒</span><button class="btn" id="overlayBtn">📺 直播版面</button><button class="btn main" id="fullscreenBtn">⛶ 全螢幕</button></div></header>
-<div class="matchline"><span class="live"><i class="dot"></i> LIVE</span><span id="matchLabel">決賽 · 第 1 場</span><span id="targetLabel">先得 4 分勝出</span></div>
-<main><section class="stage" aria-label="透明直播畫面及左右選手比分"><article class="player left" id="leftCard"><div class="playerbar"><span>🔴 左方選手</span><span class="winner">達到勝出分數</span></div><div class="pointslots" id="leftSlots" aria-label="左方得分標記"></div><div class="profile"><div class="avatar"><span id="leftInitial">選手</span><img id="leftImage" alt="左方學生頭像"></div><div class="identity"><div class="name" id="leftName">選手一</div><div class="class" id="leftClass">班別待填</div></div></div><div class="scoreline"><div class="score" id="leftScore">0</div><div class="scorelabel">MATCH<br>POINTS</div></div><div class="meter"><div class="meterfill" id="leftMeter"></div></div><div class="target"><span>目前比分</span><span id="leftTarget">0 / 4 分</span></div></article><div class="spacer" aria-label="透明直播畫面位置"></div><article class="player right" id="rightCard"><div class="playerbar"><span>🔵 右方選手</span><span class="winner">達到勝出分數</span></div><div class="pointslots" id="rightSlots" aria-label="右方得分標記"></div><div class="profile"><div class="avatar"><span id="rightInitial">選手</span><img id="rightImage" alt="右方學生頭像"></div><div class="identity"><div class="name" id="rightName">選手二</div><div class="class" id="rightClass">班別待填</div></div></div><div class="scoreline"><div class="score" id="rightScore">0</div><div class="scorelabel">MATCH<br>POINTS</div></div><div class="meter"><div class="meterfill" id="rightMeter"></div></div><div class="target"><span>目前比分</span><span id="rightTarget">0 / 4 分</span></div></article></section>
-<section class="below" id="controls"><article class="panel"><h2>選手及賽事設定</h2><p class="hint">輸入學生資料，直播比分畫面會即時更新。</p><div class="inputs"><div class="field"><label for="leftStudentSelect">左方參賽學生</label><select id="leftStudentSelect"><option value="">請選擇學生</option></select></div><div class="field"><label for="rightStudentSelect">右方參賽學生</label><select id="rightStudentSelect"><option value="">請選擇學生</option></select></div><div class="field"><label for="phaseInput">賽段名稱</label><input id="phaseInput" maxlength="24" placeholder="決賽"></div><div class="field"><label for="roundInput">場次</label><input id="roundInput" type="number" min="1" max="999" value="1"></div><div class="field full"><label for="targetInput">勝出目標（分）</label><input id="targetInput" type="number" min="1" max="99" value="4"></div></div><div class="avatarline"><div class="field"><label for="avatarSide">更新頭像</label><select id="avatarSide"><option value="left">左方選手</option><option value="right">右方選手</option></select></div><div class="field"><label for="file-picker">選擇學生頭像</label><input id="file-picker" type="file" accept="image/*"></div></div><p class="note">頭像只保留在目前瀏覽工作階段；姓名、班別、場次及比分會自動保存於此裝置。</p></article>
-<article class="panel"><h2>裁判計分</h2><p class="hint">按勝利方式為獲勝方加分。可按校內賽制調整勝出目標。</p><div class="scorebuttons" id="scoreButtons"></div><div class="controls-foot"><span class="note" style="margin:0">可復原上一個計分，或手動扣 1 分。</span><div class="smallbuttons"><button class="btn" id="undoBtn">↶ 復原</button><button class="btn" id="leftMinus">左方 −1</button><button class="btn" id="rightMinus">右方 −1</button></div></div><div class="controls-foot"><button class="btn" id="clearBtn">清除此場</button><button class="btn main" id="newBtn">＋ 開始新一場</button></div><p class="note">預設分值：迴轉勝 1 分、爆裂勝 2 分、擊飛勝 2 分、極限勝 3 分。參考 <a href="https://beyblade.takaratomy.co.jp/beyblade-x/_image/regulation_en.pdf" target="_blank" rel="noopener noreferrer">Takara Tomy BEYBLADE X 亞洲版規則（2026 年 3 月版）</a>。</p></article></section></main><footer class="foot">OBS 使用提示：加入瀏覽器來源；中央留白區保持透明，方便在下層疊加直播畫面。</footer></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+:root{
+  --pink:#ff3f89;
+  --blue:#36baff;
+  --lime:#c5ff62;
+  --ink:#0b1018;
+  --panel:rgba(9,14,22,.94);
+  --line:rgba(255,255,255,.17);
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  min-height:100%;
+  background:transparent;
+  color:#f8fafc;
+  font-family:Inter,"Noto Sans TC",system-ui,sans-serif;
+}
+body{padding:16px}
+.wrap{max-width:1540px;margin:auto}
+
+/* 頂部標題欄 */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 16px;border:2px solid var(--lime);border-radius:8px;
+  background:linear-gradient(90deg,rgba(197,255,98,.16),rgba(9,14,22,.96) 30%,rgba(9,14,22,.96) 70%,rgba(54,186,255,.16));
+  backdrop-filter:blur(8px);box-shadow:0 0 20px #c5ff6230;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.kicker{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.16em}
+.title{font-size:clamp(18px,2.3vw,25px);font-weight:1000;margin-top:2px}
+.topright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.btn{
+  border:1px solid #ffffff2a;border-radius:9px;background:#17212e;color:#fff;
+  padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;transition:.15s;
+}
+.btn:hover{background:#263548;border-color:#ffffff70}
+.btn.main{background:var(--lime);color:#11180a;border-color:var(--lime)}
+.btn.main:hover{filter:brightness(1.06)}
+.btn.danger{border-color:#ff4d6d66;color:#ff8fa3}
+.btn.danger.confirming{background:#ff3f89;color:#fff;border-color:#ff3f89}
+
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;
+  border-radius:99px;font-size:11px;font-weight:800;
+  background:#121b26;border:1px solid #ffffff22;color:#cbd5e1;
+}
+.badge.online{border-color:#4ade8066;color:#86efac}
+.badge.local{border-color:#facc1566;color:#fde047}
+
+.matchline{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:11px 6px;color:#e2e8f0;font-size:12px;font-weight:700;
+}
+.live{
+  display:flex;align-items:center;gap:7px;color:#ff82ac;
+  font-weight:950;letter-spacing:.14em;font-size:11px;
+}
+.dot{
+  width:9px;height:9px;background:#ff407a;border-radius:50%;
+  box-shadow:0 0 10px #ff407a;animation:blink 1.3s infinite;
+}
+@keyframes blink{50%{opacity:.3}}
+
+/* vMix 透明直播主舞台 */
+.stage{
+  position:relative;display:grid;
+  grid-template-columns:clamp(95px,9.5vw,155px) minmax(0,1fr) clamp(95px,9.5vw,155px);
+  gap:0;min-height:clamp(500px,72vh,820px);
+  border-left:5px solid var(--pink);border-right:5px solid var(--blue);
+}
+.player{
+  position:relative;overflow:visible;padding:0;background:#050606;
+  display:flex;flex-direction:column;align-items:stretch;
+}
+.playerbar{
+  position:absolute;top:6px;z-index:3;width:100%;
+  display:flex;justify-content:center;font-size:10px;font-weight:950;
+}
+.winner{
+  display:none;border-radius:99px;background:var(--lime);
+  padding:4px 10px;color:#111;font-size:10px;font-weight:1000;
+  box-shadow:0 0 14px #c5ff6288;white-space:nowrap;
+}
+.player.iswinner .winner{display:inline-block}
+
+.pointslots{
+  display:grid;grid-template-rows:repeat(4,minmax(55px,1fr));flex:1;min-height:0;
+}
+.pointslot{
+  display:grid;place-items:center;border:2px solid currentColor;background:#070809;
+}
+.left .pointslot{color:var(--pink)}
+.right .pointslot{color:var(--blue)}
+.pointslot:before{
+  content:'';width:clamp(40px,5vw,78px);aspect-ratio:1;
+  border:4px double currentColor;border-radius:50%;opacity:.15;transition:.2s;
+}
+.pointslot.active:before{
+  opacity:1;
+  box-shadow:inset 0 0 0 5px #050606,inset 0 0 0 8px currentColor,0 0 14px currentColor;
+}
+
+/* 斜切選手名牌與放大頭像 */
+.profile{
+  position:absolute;z-index:2;bottom:0;left:100%;
+  width:clamp(265px,31vw,460px);padding:12px;
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(100deg,rgba(10,14,16,.96),rgba(10,14,16,.88));
+  border:2px solid var(--pink);
+  clip-path:polygon(0 0,94% 0,100% 100%,0 100%);
+}
+.right .profile{
+  left:auto;right:100%;flex-direction:row-reverse;text-align:right;
+  border-color:var(--blue);
+  clip-path:polygon(6% 0,100% 0,100% 100%,0 100%);
+}
+.avatar{
+  width:clamp(96px,12vw,168px);height:clamp(96px,12vw,168px);flex:none;
+  display:grid;place-items:center;overflow:hidden;border-radius:4px;
+  border:2px solid #55e22d;background:linear-gradient(135deg,#293443,#10151d);
+  color:var(--pink);font-size:clamp(24px,2.8vw,40px);font-weight:950;
+}
+.right .avatar{color:var(--blue)}
+.avatar img{display:none;width:100%;height:100%;object-fit:cover}
+.identity{min-width:0}
+.name{font-size:clamp(21px,2.4vw,36px);font-weight:1000;line-height:1.15;overflow-wrap:anywhere}
+.class{margin-top:6px;color:#cbd5e1;font-size:clamp(16px,1.6vw,24px);font-weight:800}
+
+.scoreline{
+  flex:none;margin:0;min-height:clamp(125px,17vw,230px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#050606;
+}
+.score{
+  font-size:clamp(72px,12vw,175px);line-height:.88;font-weight:1000;
+  letter-spacing:-.06em;font-variant-numeric:tabular-nums;
+}
+.left .score{color:var(--pink);text-shadow:0 0 26px #ff3f8966}
+.right .score{color:var(--blue);text-shadow:0 0 26px #36baff66}
+.scorelabel{padding-top:4px;text-align:center;color:#9eabb9;font-size:10px;font-weight:900;letter-spacing:.15em}
+.spacer{background:transparent;min-width:0}
+
+/* 控制台區塊 */
+.below{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:14px}
+.panel{
+  padding:16px 18px;border:1px solid var(--line);border-radius:13px;
+  background:var(--panel);backdrop-filter:blur(8px);
+}
+.panel h2{margin:0 0 4px;font-size:15px;font-weight:950;color:#fff}
+.hint{margin:0 0 12px;color:#98a5b4;font-size:11px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{color:#cbd5e1;font-size:11px;font-weight:800}
+.field input,.field select,.field textarea{
+  width:100%;min-width:0;border:1px solid #ffffff28;border-radius:8px;
+  background:#0b111a;color:#fff;padding:9px 11px;font-size:13px;outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--lime);box-shadow:0 0 0 3px #c5ff621b;
+}
+.full{grid-column:1/-1}
+.uploadBox{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  padding:10px;border:1px dashed #ffffff35;border-radius:9px;background:#0e1622;
+}
+.scorebuttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.award{
+  cursor:pointer;text-align:left;border:1px solid #ffffff22;border-radius:9px;
+  background:#131d29;color:#f8fafc;padding:11px 12px;transition:.12s;
+}
+.award:hover{background:#1d2c39;border-color:#c5ff6288;transform:translateY(-1px)}
+.award:active{transform:translateY(0)}
+.award.l{border-left:4px solid var(--pink)}
+.award.r{border-left:4px solid var(--blue)}
+.award strong{display:block;font-size:13px}
+.award small{display:block;margin-top:4px;color:#aab7c5;font-size:11px}
+.controls-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-top:12px;padding-top:11px;border-top:1px solid #ffffff18;flex-wrap:wrap;
+}
+.smallbuttons{display:flex;gap:7px;flex-wrap:wrap}
+.note{margin:10px 0 0;color:#95a2b0;font-size:11px;line-height:1.55}
+.urlbox{
+  display:flex;gap:6px;margin-top:6px;
+}
+.urlbox input{
+  flex:1;background:#070b11;border:1px solid #ffffff22;border-radius:7px;
+  color:#c5ff62;padding:7px 9px;font-size:11px;font-family:monospace;
+}
+
+/* 純淨直播模式 (?overlay=1 或點擊直播版面) */
+body.overlay{padding:10px}
+body.overlay .top,
+body.overlay #controls,
+body.overlay #syncPanel,
+body.overlay .foot{display:none !important}
+body.overlay .matchline{padding:4px 6px 8px}
+body.overlay .stage{min-height:calc(100vh - 46px)}
+.exitOverlayBtn{
+  display:none;position:fixed;top:10px;right:12px;z-index:20;
+  opacity:.22;transition:.2s;
+}
+body.overlay:not(.lock-overlay) .exitOverlayBtn{display:inline-block}
+.exitOverlayBtn:hover{opacity:1}
+
+.toast{
+  position:fixed;z-index:30;bottom:18px;left:50%;transform:translateX(-50%);
+  opacity:0;pointer-events:none;padding:10px 16px;border:1px solid #ffffff35;
+  border-radius:9px;background:#172230;color:#fff;font-size:12px;font-weight:700;
+  box-shadow:0 10px 25px #0008;transition:.2s;
+}
+.toast.show{opacity:1}
+
+@media(max-width:760px){
+  body{padding:9px}
+  .stage{grid-template-columns:72px minmax(0,1fr) 72px;min-height:480px}
+  .profile{width:min(32vw,245px);padding:7px;gap:7px}
+  .avatar{width:min(44%,96px);height:auto;aspect-ratio:1;font-size:18px}
+  .name{font-size:clamp(15px,2.8vw,21px)}
+  .class{font-size:clamp(12px,2vw,16px)}
+  .score{font-size:66px}
+  .below{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .stage{grid-template-columns:54px minmax(0,1fr) 54px;min-height:390px}
+  .profile{width:calc((100vw - 124px)/2);padding:5px;gap:5px}
+  .avatar{width:min(44%,78px);font-size:14px}
+  .name{font-size:14px}
+  .class{font-size:11px;margin-top:2px}
+  .scoreline{min-height:95px}
+  .score{font-size:50px}
+  .inputs{grid-template-columns:1fr}
+  .full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<button class="btn exitOverlayBtn" id="exitOverlayBtn" title="按 ESC 亦可返回控制台">✎ 返回控制台</button>
+
+<div class="wrap" id="wrap">
+  <header class="top">
+    <div class="brand">
+      <!-- 內嵌 SVG 陀螺賽事徽章 -->
+      <svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-label="爆旋陀螺賽事徽章">
+        <circle cx="32" cy="32" r="30" fill="#101822" stroke="#c5ff62" stroke-width="3"/>
+        <path d="M32 8L39 24L56 26L42 36L46 53L32 43L18 53L22 36L8 26L25 24L32 8Z" fill="#c5ff62" fill-opacity="0.2" stroke="#c5ff62" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="9" fill="#ff3f89" stroke="#36baff" stroke-width="3"/>
+      </svg>
+      <div>
+        <div class="kicker">校內賽 · vMix 直播即時同步系統</div>
+        <div class="title">救世軍皇后山爆旋陀螺大賽</div>
+      </div>
+    </div>
+    <div class="topright">
+      <span class="badge online" id="syncBadge">● 雲端即時連線中…</span>
+      <button class="btn" id="copyOverlayUrlBtn">📋 複製 vMix 專用網址</button>
+      <button class="btn" id="overlayBtn">📺 直播版面</button>
+      <button class="btn main" id="fullscreenBtn">⛶ 全螢幕</button>
+    </div>
+  </header>
+
+  <div class="matchline">
+    <span class="live"><i class="dot"></i> LIVE</span>
+    <span id="matchLabel">決賽 · 第 1 場</span>
+    <span id="targetLabel">先得 4 分勝出</span>
+  </div>
+
+  <main>
+    <!-- 透明直播舞台 -->
+    <section class="stage" aria-label="vMix 透明直播畫面及左右選手比分">
+      <article class="player left" id="leftCard">
+        <div class="playerbar"><span class="winner">達到勝出分數</span></div>
+        <div class="pointslots" id="leftSlots"></div>
+        <div class="profile">
+          <div class="avatar"><span id="leftInitial">選手</span><img id="leftImage" alt="左方選手頭像"></div>
+          <div class="identity">
+            <div class="name" id="leftName">選手一</div>
+            <div class="class" id="leftClass">班別待填</div>
+          </div>
+        </div>
+        <div class="scoreline">
+          <div class="score" id="leftScore">0</div>
+          <div class="scorelabel">MATCH<br>POINTS</div>
+        </div>
+      </article>
+
+      <div class="spacer" aria-label="中央透明攝影機畫面區域"></div>
+
+      <article class="player right" id="rightCard">
+        <div class="playerbar"><span class="winner">達到勝出分數</span></div>
+        <div class="pointslots" id="rightSlots"></div>
+        <div class="profile">
+          <div class="avatar"><span id="rightInitial">選手</span><img id="rightImage" alt="右方選手頭像"></div>
+          <div class="identity">
+            <div class="name" id="rightName">選手二</div>
+            <div class="class" id="rightClass">班別待填</div>
+          </div>
+        </div>
+        <div class="scoreline">
+          <div class="score" id="rightScore">0</div>
+          <div class="scorelabel">MATCH<br>POINTS</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 裁判控制區 -->
+    <section class="below" id="controls">
+      <article class="panel">
+        <h2>1. 選手及賽事設定</h2>
+        <p class="hint">修改資料或上傳相片後，會自動壓縮並同步至 vMix 直播畫面。</p>
+        <div class="inputs">
+          <div class="field"><label for="leftNameInput">🔴 左方姓名</label><input id="leftNameInput" maxlength="24" placeholder="例如：陳小明"></div>
+          <div class="field"><label for="leftClassInput">🔴 左方班別</label><input id="leftClassInput" maxlength="16" placeholder="例如：4A"></div>
+          <div class="field"><label for="rightNameInput">🔵 右方姓名</label><input id="rightNameInput" maxlength="24" placeholder="例如：李小華"></div>
+          <div class="field"><label for="rightClassInput">🔵 右方班別</label><input id="rightClassInput" maxlength="16" placeholder="例如：4B"></div>
+
+          <!-- 雲端同步相片上傳區 -->
+          <div class="field full">
+            <label>📸 上傳選手頭像（自動裁切壓縮並雲端同步至 vMix）</label>
+            <div class="uploadBox">
+              <select id="avatarSide" style="width:125px">
+                <option value="left">🔴 左方選手</option>
+                <option value="right">🔵 右方選手</option>
+              </select>
+              <input id="file-picker" type="file" accept="image/*" style="flex:1;padding:6px;font-size:12px">
+              <button type="button" class="btn" id="clearAvatarBtn">清除頭像</button>
+            </div>
+          </div>
+
+          <div class="field"><label for="phaseInput">賽段名稱</label><input id="phaseInput" maxlength="24" placeholder="決賽"></div>
+          <div class="field"><label for="roundInput">場次</label><input id="roundInput" type="number" min="1" max="999" value="1"></div>
+          <div class="field full"><label for="targetInput">勝出目標（分）</label><input id="targetInput" type="number" min="1" max="10" value="4"></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>2. 裁判計分控制台</h2>
+        <p class="hint">按勝利方式為獲勝方加分（已預設連接您的 Firebase 雲端即時同步）。</p>
+        <div class="scorebuttons" id="scoreButtons"></div>
+        <div class="controls-foot">
+          <span class="note" style="margin:0">誤按可復原或手動扣 1 分：</span>
+          <div class="smallbuttons">
+            <button class="btn" id="undoBtn">↶ 復原</button>
+            <button class="btn" id="leftMinus">左方 −1</button>
+            <button class="btn" id="rightMinus">右方 −1</button>
+          </div>
+        </div>
+        <div class="controls-foot">
+          <button class="btn danger" id="clearBtn">清除此場</button>
+          <button class="btn main" id="newBtn">＋ 開始新一場</button>
+        </div>
+        <p class="note">預設分值：迴轉勝 1 分、爆裂勝 2 分、擊飛勝 2 分、極限勝 3 分（依據 BEYBLADE X 規則）。</p>
+      </article>
+    </section>
+
+    <!-- 雲端即時同步資訊面板 -->
+    <section class="panel" id="syncPanel" style="margin-top:14px">
+      <h2>3. 跨裝置雲端即時同步設定（已預設連接您的 Firebase）</h2>
+      <p class="hint">系統已自動連線至您的資料庫，直接複製下方「vMix 專用網址」貼進 vMix 即可同步。</p>
+      <div class="inputs">
+        <div class="field">
+          <label for="fbUrlInput">Firebase Realtime Database URL</label>
+          <input id="fbUrlInput" value="https://ixix-1de8c-default-rtdb.firebaseio.com">
+        </div>
+        <div class="field">
+          <label for="roomInput">賽事房間代號（同一場比賽填相同代號）</label>
+          <input id="roomInput" value="queen_hill_2026" placeholder="queen_hill_2026">
+        </div>
+      </div>
+      <div class="controls-foot">
+        <div class="smallbuttons">
+          <button class="btn main" id="connectCloudBtn">🔗 重新連線／切換房間</button>
+          <button class="btn" id="disconnectCloudBtn">斷開雲端（改回本機）</button>
+        </div>
+        <span class="note" style="margin:0" id="cloudHint">狀態：已自動啟用跨裝置即時同步（含頭像相片）。</span>
+      </div>
+      <div id="shareLinksBox" style="margin-top:12px;padding-top:10px;border-top:1px solid #ffffff18">
+        <div class="inputs">
+          <div class="field">
+            <label>📺 vMix Web Browser 專用網址（自動隱藏控制台＋純透明背景）</label>
+            <div class="urlbox"><input id="vmixShareUrl" readonly><button class="btn" onclick="copyText('vmixShareUrl')">複製</button></div>
+          </div>
+          <div class="field">
+            <label>📱 觀眾／家長手機即時看分網址（唯讀模式）</label>
+            <div class="urlbox"><input id="viewerShareUrl" readonly><button class="btn" onclick="copyText('viewerShareUrl')">複製</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" style="text-align:center;padding:14px 4px;color:#82909e;font-size:11px">
+    vMix 設定提示：Add Input → Web Browser → 貼上帶有 <code>?overlay=1</code> 的網址，並於下方點選 Overlay <code>1</code> 即可疊加至攝影機畫面。
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script>
-(function(){'use strict';
-var KEY='bbx_score_overlay_v3';var defaults={phase:'決賽',round:1,target:4,players:{left:{name:'選手一',className:'班別待填',score:0},right:{name:'選手二',className:'班別待填',score:0}},history:[]};var state=JSON.parse(JSON.stringify(defaults));var timer;var toastTimer;var finishes=[{id:'spin',label:'迴轉勝',points:1},{id:'burst',label:'爆裂勝',points:2},{id:'over',label:'擊飛勝',points:2},{id:'xtreme',label:'極限勝',points:3}];var roster=[{className:'2D',name:'曾梓睿'},{className:'3C',name:'丘昇揚'},{className:'1A',name:'許梓軒'},{className:'3C',name:'葉德林'},{className:'6A',name:'潘峻如'},{className:'6E',name:'游卓霖'},{className:'6E',name:'馮瑋科'}];function el(id){return document.getElementById(id);}function showToast(text){var box=el('toast');box.textContent=text;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){box.classList.remove('show');},2200);}function validState(data){var p=data&&data.players?data.players:{};return{phase:typeof data.phase==='string'?data.phase:defaults.phase,round:Math.max(1,Number(data.round)||1),target:Math.max(1,Math.min(99,Number(data.target)||4)),players:{left:{name:p.left&&typeof p.left.name==='string'?p.left.name:defaults.players.left.name,className:p.left&&typeof p.left.className==='string'?p.left.className:defaults.players.left.className,bey:p.left&&typeof p.left.bey==='string'?p.left.bey:'',score:Math.max(0,Number(p.left&&p.left.score)||0)},right:{name:p.right&&typeof p.right.name==='string'?p.right.name:defaults.players.right.name,className:p.right&&typeof p.right.className==='string'?p.right.className:defaults.players.right.className,bey:p.right&&typeof p.right.bey==='string'?p.right.bey:'',score:Math.max(0,Number(p.right&&p.right.score)||0)}},history:Array.isArray(data.history)?data.history.filter(function(item){return item&&['left','right'].includes(item.side)&&Number.isFinite(Number(item.delta));}).slice(-80):[]};}function persist(){el('saveState').textContent='保存中…';clearTimeout(timer);timer=setTimeout(async function(){try{var json=JSON.stringify(state);if(window.sayoStorage&&window.sayoStorage.setItem)await window.sayoStorage.setItem(KEY,json);else localStorage.setItem(KEY,json);el('saveState').textContent='已保存';}catch(err){console.error(err);el('saveState').textContent='保存失敗';showToast('無法自動保存，請檢查瀏覽器設定。');}},250);}async function load(){try{var raw=window.sayoStorage&&window.sayoStorage.getItem?await window.sayoStorage.getItem(KEY):localStorage.getItem(KEY);if(raw)state=validState(JSON.parse(raw));}catch(err){console.error(err);showToast('讀取保存資料失敗，已開啟新計分板。');}syncFields();render();}function initials(text){var chars=Array.from((text||'').trim());return chars.slice(0,2).join('')||'選手';}function renderPlayer(side){var p=state.players[side];var slots=el(side+'Slots');slots.replaceChildren();for(var i=0;i<4;i++){var slot=document.createElement('div');slot.className='pointslot'+(i<p.score?' active':'');slots.appendChild(slot);}el(side+'Name').textContent=p.name||'未填姓名';el(side+'Class').textContent=p.className||'未填班別';el(side+'Score').textContent=String(p.score);el(side+'Initial').textContent=initials(p.name);el(side+'Target').textContent=p.score+' / '+state.target+' 分';el(side+'Meter').style.width=Math.min(100,p.score/state.target*100)+'%';el(side+'Card').classList.toggle('iswinner',p.score>=state.target);}function render(){renderPlayer('left');renderPlayer('right');el('matchLabel').textContent=(state.phase||'比賽')+' · 第 '+state.round+' 場';el('targetLabel').textContent='先得 '+state.target+' 分勝出';}function syncFields(){['left','right'].forEach(function(side){var p=state.players[side];var match=roster.findIndex(function(student){return student.name===p.name&&student.className===p.className;});el(side+'StudentSelect').value=match>=0?String(match):'';});el('phaseInput').value=state.phase;el('roundInput').value=state.round;el('targetInput').value=state.target;}function addPoints(side,finish){var p=state.players[side];p.score+=finish.points;state.history.push({side:side,delta:finish.points,label:finish.label});if(state.history.length>80)state.history.shift();render();persist();if(p.score>=state.target)showToast((p.name||'選手')+' 已達到勝出分數！');}function changeScore(side,delta){var p=state.players[side];if(p.score+delta<0){showToast('比分不能低於 0 分。');return;}p.score+=delta;state.history.push({side:side,delta:delta,label:'手動修正'});render();persist();}function undo(){var item=state.history.pop();if(!item){showToast('沒有可復原嘅計分。');return;}state.players[item.side].score=Math.max(0,state.players[item.side].score-item.delta);render();persist();showToast('已復原上一個計分。');}function reset(isNew){if(!confirm(isNew?'開始新一場並清除雙方比分？':'確定清除此場比分？'))return;state.players.left.score=0;state.players.right.score=0;state.history=[];if(isNew)state.round+=1;render();persist();showToast(isNew?'新一場開始。':'本場比分已清除。');}function buildButtons(){var box=el('scoreButtons');finishes.forEach(function(f){['left','right'].forEach(function(side){var b=document.createElement('button');b.type='button';b.className='award '+(side==='left'?'l':'r');var title=document.createElement('strong');title.textContent=(side==='left'?'🔴 左方':'🔵 右方')+' · '+f.label;var detail=document.createElement('small');detail.textContent='加 '+f.points+' 分';b.append(title,detail);b.addEventListener('click',function(){addPoints(side,f);});box.appendChild(b);});});}function buildRosterSelects(){['left','right'].forEach(function(side){var select=el(side+'StudentSelect');roster.forEach(function(student,index){var option=document.createElement('option');option.value=String(index);option.textContent=student.className+' · '+student.name;select.appendChild(option);});select.addEventListener('change',function(){if(this.value==='')return;var student=roster[Number(this.value)];if(!student)return;state.players[side].name=student.name;state.players[side].className=student.className;render();persist();});});}function bindInput(id,fn){el(id).addEventListener('input',function(event){fn(event.target.value);render();persist();});}bindInput('phaseInput',function(v){state.phase=v||'比賽';});el('roundInput').addEventListener('input',function(e){state.round=Math.max(1,Number(e.target.value)||1);render();persist();});el('targetInput').addEventListener('input',function(e){state.target=Math.max(1,Math.min(99,Number(e.target.value)||1));render();persist();});el('undoBtn').addEventListener('click',undo);el('leftMinus').addEventListener('click',function(){changeScore('left',-1);});el('rightMinus').addEventListener('click',function(){changeScore('right',-1);});el('clearBtn').addEventListener('click',function(){reset(false);});el('newBtn').addEventListener('click',function(){reset(true);});el('file-picker').addEventListener('change',function(e){var file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){showToast('請選擇圖片檔案。');e.target.value='';return;}if(file.size>8*1024*1024){showToast('圖片需小於 8 MB。');e.target.value='';return;}var side=el('avatarSide').value;var img=el(side+'Image');var old=img.dataset.objectUrl;if(old)URL.revokeObjectURL(old);var url=URL.createObjectURL(file);img.src=url;img.dataset.objectUrl=url;img.style.display='block';el(side+'Initial').style.display='none';e.target.value='';showToast('頭像已更新；重新載入後需重新選擇。');});el('overlayBtn').addEventListener('click',function(){document.body.classList.toggle('overlay');el('overlayBtn').textContent=document.body.classList.contains('overlay')?'✎ 返回控制台':'📺 直播版面';});el('fullscreenBtn').addEventListener('click',async function(){document.body.classList.add('overlay');el('overlayBtn').textContent='✎ 返回控制台';try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(err){console.error(err);showToast('全螢幕未能開啟；直播版面仍可使用。');}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('overlay')){document.body.classList.remove('overlay');el('overlayBtn').textContent='📺 直播版面';}});buildButtons();buildRosterSelects();load();
+(function(){
+  'use strict';
+  var LOCAL_KEY = 'bbx_vmix_scoreboard_v3';
+  var CFG_KEY = 'bbx_vmix_cloud_cfg_v3';
+  var DEFAULT_DB_URL = 'https://ixix-1de8c-default-rtdb.firebaseio.com';
+  var DEFAULT_ROOM = 'queen_hill_2026';
+
+  var defaults = {
+    phase: '決賽',
+    round: 1,
+    target: 4,
+    players: {
+      left: { name: '選手一', className: '班別待填', avatarData: '', score: 0 },
+      right: { name: '選手二', className: '班別待填', avatarData: '', score: 0 }
+    },
+    history: []
+  };
+
+  var state = JSON.parse(JSON.stringify(defaults));
+  var cloudCfg = { dbUrl: DEFAULT_DB_URL, room: DEFAULT_ROOM };
+  var sseSource = null;
+  var isRemoteUpdating = false;
+  var toastTimer = null;
+
+  var finishes = [
+    { id: 'spin', label: '迴轉勝', points: 1 },
+    { id: 'burst', label: '爆裂勝', points: 2 },
+    { id: 'over', label: '擊飛勝', points: 2 },
+    { id: 'xtreme', label: '極限勝', points: 3 }
+  ];
+
+  function el(id){ return document.getElementById(id); }
+
+  function showToast(text){
+    var box = el('toast');
+    box.textContent = text;
+    box.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ box.classList.remove('show'); }, 2600);
+  }
+
+  window.copyText = function(inputId){
+    var inp = el(inputId);
+    inp.select();
+    inp.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(inp.value).then(function(){
+      showToast('已複製網址到剪貼簿！');
+    }).catch(function(){
+      document.execCommand('copy');
+      showToast('已複製網址！');
+    });
+  };
+
+  function validState(data){
+    if(!data || typeof data !== 'object') return JSON.parse(JSON.stringify(defaults));
+    var p = data.players || {};
+    return {
+      phase: typeof data.phase === 'string' ? data.phase : defaults.phase,
+      round: Math.max(1, Number(data.round) || 1),
+      target: Math.max(1, Math.min(10, Number(data.target) || 4)),
+      players: {
+        left: {
+          name: p.left && typeof p.left.name === 'string' ? p.left.name : defaults.players.left.name,
+          className: p.left && typeof p.left.className === 'string' ? p.left.className : defaults.players.left.className,
+          avatarData: p.left && typeof p.left.avatarData === 'string' ? p.left.avatarData : '',
+          score: Math.max(0, Number(p.left && p.left.score) || 0)
+        },
+        right: {
+          name: p.right && typeof p.right.name === 'string' ? p.right.name : defaults.players.right.name,
+          className: p.right && typeof p.right.className === 'string' ? p.right.className : defaults.players.right.className,
+          avatarData: p.right && typeof p.right.avatarData === 'string' ? p.right.avatarData : '',
+          score: Math.max(0, Number(p.right && p.right.score) || 0)
+        }
+      },
+      history: Array.isArray(data.history) ? data.history.slice(-60) : []
+    };
+  }
+
+  function initials(text){
+    var chars = Array.from((text || '').trim());
+    return chars.slice(0, 2).join('') || '選手';
+  }
+
+  function renderPlayer(side){
+    var p = state.players[side];
+    var slots = el(side + 'Slots');
+    slots.replaceChildren();
+    var slotCount = Math.max(4, Math.min(10, state.target));
+    slots.style.gridTemplateRows = 'repeat(' + slotCount + ', minmax(40px, 1fr))';
+    for(var i = 0; i < slotCount; i++){
+      var slot = document.createElement('div');
+      slot.className = 'pointslot' + (i < p.score ? ' active' : '');
+      slots.appendChild(slot);
+    }
+    el(side + 'Name').textContent = p.name || '未填姓名';
+    el(side + 'Class').textContent = p.className || '未填班別';
+    el(side + 'Score').textContent = String(p.score);
+    el(side + 'Initial').textContent = initials(p.name);
+    el(side + 'Card').classList.toggle('iswinner', p.score >= state.target);
+
+    var img = el(side + 'Image');
+    if(p.avatarData && p.avatarData.trim() !== ''){
+      if(img.src !== p.avatarData) img.src = p.avatarData;
+      img.style.display = 'block';
+      el(side + 'Initial').style.display = 'none';
+    } else {
+      img.removeAttribute('src');
+      img.style.display = 'none';
+      el(side + 'Initial').style.display = 'block';
+    }
+  }
+
+  function render(){
+    renderPlayer('left');
+    renderPlayer('right');
+    el('matchLabel').textContent = (state.phase || '比賽') + ' · 第 ' + state.round + ' 場';
+    el('targetLabel').textContent = '先得 ' + state.target + ' 分勝出';
+  }
+
+  function syncFields(){
+    el('leftNameInput').value = state.players.left.name === '選手一' ? '' : state.players.left.name;
+    el('leftClassInput').value = state.players.left.className === '班別待填' ? '' : state.players.left.className;
+    el('rightNameInput').value = state.players.right.name === '選手二' ? '' : state.players.right.name;
+    el('rightClassInput').value = state.players.right.className === '班別待填' ? '' : state.players.right.className;
+    el('phaseInput').value = state.phase;
+    el('roundInput').value = state.round;
+    el('targetInput').value = state.target;
+  }
+
+  /* 儲存並同步至雲端（包含壓縮後的相片資料） */
+  function persist(){
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch(e){}
+    if(cloudCfg.dbUrl && !isRemoteUpdating){
+      var endpoint = cleanDbUrl(cloudCfg.dbUrl) + '/rooms/' + encodeURIComponent(cloudCfg.room) + '.json';
+      fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state)
+      }).catch(function(err){
+        console.error(err);
+        showToast('雲端同步失敗，請檢查 Firebase 讀寫規則。');
+      });
+    }
+  }
+
+  function cleanDbUrl(url){
+    return (url || '').trim().replace(/\/+$/, '');
+  }
+
+  /* 將上傳相片自動居中裁切為正方形並壓縮成 240x240 JPEG Base64（約 15~25KB，秒傳秒同步） */
+  function compressAvatarImage(file, callback){
+    var reader = new FileReader();
+    reader.onload = function(event){
+      var img = new Image();
+      img.onload = function(){
+        var size = 240;
+        var canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        var ctx = canvas.getContext('2d');
+
+        var minSide = Math.min(img.width, img.height);
+        var sx = (img.width - minSide) / 2;
+        var sy = (img.height - minSide) / 2;
+
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        callback(dataUrl);
+      };
+      img.onerror = function(){
+        showToast('圖片讀取失敗，請換一張相片。');
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* Firebase REST Server-Sent Events (SSE) 即時監聽 */
+  function startCloudSync(dbUrl, room){
+    if(sseSource){ sseSource.close(); sseSource = null; }
+    var cleanUrl = cleanDbUrl(dbUrl);
+    if(!cleanUrl){
+      el('syncBadge').textContent = '● 本機單機模式';
+      el('syncBadge').className = 'badge local';
+      el('shareLinksBox').style.display = 'none';
+      return;
+    }
+
+    cloudCfg.dbUrl = cleanUrl;
+    cloudCfg.room = (room || DEFAULT_ROOM).trim();
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(cloudCfg)); } catch(e){}
+
+    var streamUrl = cleanUrl + '/rooms/' + encodeURIComponent(cloudCfg.room) + '.json';
+    el('syncBadge').textContent = '● 雲端即時連線中…';
+    el('syncBadge').className = 'badge online';
+
+    sseSource = new EventSource(streamUrl);
+    sseSource.addEventListener('put', function(e){
+      try {
+        var payload = JSON.parse(e.data);
+        if(payload && payload.data){
+          isRemoteUpdating = true;
+          state = validState(payload.data);
+          syncFields();
+          render();
+          isRemoteUpdating = false;
+        }
+        el('syncBadge').textContent = '● 雲端即時同步中 (' + cloudCfg.room + ')';
+        el('syncBadge').className = 'badge online';
+      } catch(err){ console.error(err); }
+    });
+
+    sseSource.addEventListener('patch', function(){
+      fetch(streamUrl).then(function(r){ return r.json(); }).then(function(data){
+        if(data){
+          isRemoteUpdating = true;
+          state = validState(data);
+          syncFields();
+          render();
+          isRemoteUpdating = false;
+        }
+      });
+    });
+
+    sseSource.onerror = function(){
+      el('syncBadge').textContent = '● 雲端重連中…';
+      el('syncBadge').className = 'badge local';
+    };
+
+    updateShareLinks();
+  }
+
+  function updateShareLinks(){
+    if(!cloudCfg.dbUrl) return;
+    var base = window.location.origin + window.location.pathname;
+    var params = '?db=' + encodeURIComponent(cloudCfg.dbUrl) + '&room=' + encodeURIComponent(cloudCfg.room);
+    el('vmixShareUrl').value = base + params + '&overlay=1';
+    el('viewerShareUrl').value = base + params + '&view=1';
+    el('shareLinksBox').style.display = 'block';
+  }
+
+  function addPoints(side, finish){
+    var p = state.players[side];
+    p.score += finish.points;
+    state.history.push({ side: side, delta: finish.points, label: finish.label });
+    if(state.history.length > 60) state.history.shift();
+    render();
+    persist();
+    if(p.score >= state.target) showToast((p.name || '選手') + ' 已達到勝出分數！');
+  }
+
+  function changeScore(side, delta){
+    var p = state.players[side];
+    if(p.score + delta < 0){ showToast('比分不能低於 0 分。'); return; }
+    p.score += delta;
+    state.history.push({ side: side, delta: delta, label: '手動修正' });
+    render();
+    persist();
+  }
+
+  function undo(){
+    var item = state.history.pop();
+    if(!item){ showToast('沒有可復原的計分。'); return; }
+    state.players[item.side].score = Math.max(0, state.players[item.side].score - item.delta);
+    render();
+    persist();
+    showToast('已復原上一個計分。');
+  }
+
+  /* 雙擊安全確認 */
+  var confirmTimers = {};
+  function handleConfirmAction(btnId, defaultLabel, confirmLabel, actionFn){
+    var btn = el(btnId);
+    if(!btn.classList.contains('confirming')){
+      btn.classList.add('confirming');
+      btn.textContent = confirmLabel;
+      clearTimeout(confirmTimers[btnId]);
+      confirmTimers[btnId] = setTimeout(function(){
+        btn.classList.remove('confirming');
+        btn.textContent = defaultLabel;
+      }, 3000);
+      return;
+    }
+    clearTimeout(confirmTimers[btnId]);
+    btn.classList.remove('confirming');
+    btn.textContent = defaultLabel;
+    actionFn();
+  }
+
+  function buildButtons(){
+    var box = el('scoreButtons');
+    finishes.forEach(function(f){
+      ['left', 'right'].forEach(function(side){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'award ' + (side === 'left' ? 'l' : 'r');
+        b.innerHTML = '<strong>' + (side === 'left' ? '🔴 左方' : '🔵 右方') + ' · ' + f.label + '</strong><small>加 ' + f.points + ' 分</small>';
+        b.addEventListener('click', function(){ addPoints(side, f); });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  function bindInput(id, fn){
+    el(id).addEventListener('input', function(e){
+      fn(e.target.value);
+      render();
+      persist();
+    });
+  }
+
+  bindInput('leftNameInput', function(v){ state.players.left.name = v || '選手一'; });
+  bindInput('leftClassInput', function(v){ state.players.left.className = v || '班別待填'; });
+  bindInput('rightNameInput', function(v){ state.players.right.name = v || '選手二'; });
+  bindInput('rightClassInput', function(v){ state.players.right.className = v || '班別待填'; });
+  bindInput('phaseInput', function(v){ state.phase = v || '比賽'; });
+
+  el('roundInput').addEventListener('input', function(e){
+    state.round = Math.max(1, Number(e.target.value) || 1);
+    render(); persist();
+  });
+  el('targetInput').addEventListener('input', function(e){
+    state.target = Math.max(1, Math.min(10, Number(e.target.value) || 4));
+    render(); persist();
+  });
+
+  el('undoBtn').addEventListener('click', undo);
+  el('leftMinus').addEventListener('click', function(){ changeScore('left', -1); });
+  el('rightMinus').addEventListener('click', function(){ changeScore('right', -1); });
+
+  el('clearBtn').addEventListener('click', function(){
+    handleConfirmAction('clearBtn', '清除此場', '⚠️ 再按一次確認清除', function(){
+      state.players.left.score = 0;
+      state.players.right.score = 0;
+      state.history = [];
+      render(); persist();
+      showToast('本場比分已清除。');
+    });
+  });
+
+  el('newBtn').addEventListener('click', function(){
+    handleConfirmAction('newBtn', '＋ 開始新一場', '⚠️ 再按一次開啟新一場', function(){
+      state.players.left.score = 0;
+      state.players.right.score = 0;
+      state.history = [];
+      state.round += 1;
+      syncFields(); render(); persist();
+      showToast('第 ' + state.round + ' 場開始！');
+    });
+  });
+
+  /* 相片選擇後自動裁切壓縮並同步至 Firebase 與 vMix */
+  el('file-picker').addEventListener('change', function(e){
+    var file = e.target.files && e.target.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')){
+      showToast('請選擇圖片檔案（JPG / PNG）。');
+      e.target.value = '';
+      return;
+    }
+    var side = el('avatarSide').value;
+    showToast('正在壓縮並同步相片至雲端…');
+    compressAvatarImage(file, function(compressedDataUrl){
+      state.players[side].avatarData = compressedDataUrl;
+      render();
+      persist();
+      showToast((side === 'left' ? '左方' : '右方') + '選手頭像已同步至 vMix！');
+    });
+    e.target.value = '';
+  });
+
+  el('clearAvatarBtn').addEventListener('click', function(){
+    var side = el('avatarSide').value;
+    state.players[side].avatarData = '';
+    render();
+    persist();
+    showToast('已清除' + (side === 'left' ? '左方' : '右方') + '選手頭像。');
+  });
+
+  el('connectCloudBtn').addEventListener('click', function(){
+    var url = el('fbUrlInput').value;
+    var room = el('roomInput').value || DEFAULT_ROOM;
+    if(!url.trim()){ showToast('請先貼上 Firebase Realtime Database URL。'); return; }
+    startCloudSync(url, room);
+    persist();
+    showToast('已重新連線並同步至雲端！');
+  });
+
+  el('disconnectCloudBtn').addEventListener('click', function(){
+    if(sseSource){ sseSource.close(); sseSource = null; }
+    cloudCfg.dbUrl = '';
+    try { localStorage.setItem(CFG_KEY, JSON.stringify({ dbUrl: '', room: cloudCfg.room })); } catch(e){}
+    el('fbUrlInput').value = '';
+    el('syncBadge').textContent = '● 本機單機模式';
+    el('syncBadge').className = 'badge local';
+    el('shareLinksBox').style.display = 'none';
+    showToast('已切換回本機單機模式。');
+  });
+
+  function setOverlayMode(active, lock){
+    document.body.classList.toggle('overlay', active);
+    if(lock) document.body.classList.add('lock-overlay');
+    el('overlayBtn').textContent = active ? '✎ 返回控制台' : '📺 直播版面';
+  }
+
+  el('overlayBtn').addEventListener('click', function(){
+    setOverlayMode(!document.body.classList.contains('overlay'), false);
+  });
+  el('exitOverlayBtn').addEventListener('click', function(){
+    setOverlayMode(false, false);
+  });
+
+  el('fullscreenBtn').addEventListener('click', async function(){
+    setOverlayMode(true, false);
+    try {
+      if(!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();
+    } catch(err){}
+  });
+
+  el('copyOverlayUrlBtn').addEventListener('click', function(){
+    var base = window.location.origin + window.location.pathname;
+    var url = cloudCfg.dbUrl
+      ? (base + '?db=' + encodeURIComponent(cloudCfg.dbUrl) + '&room=' + encodeURIComponent(cloudCfg.room) + '&overlay=1')
+      : (base + '?overlay=1');
+    navigator.clipboard.writeText(url).then(function(){
+      showToast('已複製 vMix 專用純透明網址！');
+    });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('overlay') && !document.body.classList.contains('lock-overlay')){
+      setOverlayMode(false, false);
+    }
+  });
+
+  /* 初始化讀取網址參數與預設 Firebase 設定 */
+  function init(){
+    buildButtons();
+    try {
+      var saved = localStorage.getItem(LOCAL_KEY);
+      if(saved) state = validState(JSON.parse(saved));
+      var savedCfg = localStorage.getItem(CFG_KEY);
+      if(savedCfg){
+        var parsedCfg = JSON.parse(savedCfg);
+        if(parsedCfg && typeof parsedCfg.dbUrl === 'string') cloudCfg = parsedCfg;
+      }
+    } catch(e){}
+
+    var params = new URLSearchParams(window.location.search);
+    var qDb = params.get('db');
+    var qRoom = params.get('room');
+    var qOverlay = params.get('overlay');
+    var qView = params.get('view');
+
+    if(qDb) cloudCfg.dbUrl = qDb;
+    if(qRoom) cloudCfg.room = qRoom;
+
+    el('fbUrlInput').value = cloudCfg.dbUrl || '';
+    el('roomInput').value = cloudCfg.room || DEFAULT_ROOM;
+
+    syncFields();
+    render();
+
+    if(cloudCfg.dbUrl){
+      startCloudSync(cloudCfg.dbUrl, cloudCfg.room);
+    }
+
+    if(qOverlay === '1' || qView === '1'){
+      setOverlayMode(true, true);
+    }
+  }
+
+  init();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
