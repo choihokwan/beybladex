@@ -153,15 +153,11 @@ import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebase
 (function(){
   'use strict';
 
-  // 已填入你的 Realtime Database 網址，請補上你的 apiKey、messagingSenderId 與 appId
+  // 已填入你的 Firebase 專案設定（Realtime Database 最簡連線）
   const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "beyblade-629ce.firebaseapp.com",
     databaseURL: "https://beyblade-629ce-default-rtdb.firebaseio.com",
     projectId: "beyblade-629ce",
-    storageBucket: "beyblade-629ce.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    messagingSenderId: "665875270394"
   };
 
   // 初始化 Firebase
@@ -243,7 +239,7 @@ import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebase
       } catch (err) {
         console.error('Firebase 寫入失敗:', err);
         el('saveState').textContent = '同步失敗';
-        showToast('無法連線 Firebase，請檢查 databaseURL 及規則。');
+        showToast('無法連線 Firebase，請檢查規則設定。');
       } finally {
         timer = null;
       }
